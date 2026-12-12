@@ -1,0 +1,5 @@
+# torch / torchvision (CPU builds) are installed separately in the Dockerfile
+fastapi==0.115.6
+uvicorn==0.32.1
+python-multipart==0.0.20
+pillow==11.0.0

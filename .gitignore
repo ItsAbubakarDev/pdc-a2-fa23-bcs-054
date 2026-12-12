@@ -1,0 +1,14 @@
+model/*.pt
+model/metrics.json
+runs/
+out/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+food-101-meta/
+kaggle.json
+access_token
+*.pem
+.env
+.secrets/
