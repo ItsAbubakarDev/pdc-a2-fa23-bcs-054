@@ -17,7 +17,9 @@ case "$MODE" in
              KERNEL="$KAGGLE_USERNAME/$ROLL-food101-bench" ;;
   *) echo "unknown mode $MODE"; exit 1 ;;
 esac
-$KAGGLE kernels push -p "$STAGE" --accelerator NvidiaTeslaT4
+PUSH_OUT=$($KAGGLE kernels push -p "$STAGE" --accelerator NvidiaTeslaT4 2>&1 || true)
+echo "$PUSH_OUT"
+case "$PUSH_OUT" in *"successfully pushed"*) ;; *) echo "ERROR: Kaggle did not accept the run"; exit 1 ;; esac
 START=$(date +%s); SEEN=0
 while true; do
   sleep 60

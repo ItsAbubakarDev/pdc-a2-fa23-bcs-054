@@ -65,7 +65,12 @@ wait_dataset "$BATCH_DS"
 step "2/5 Start the retraining on Kaggle (GPU T4 x2)"
 "$PY" tools/stage_kernel.py "$WORK/kernel" --username "$KUSER" --build "$TAG" --batch "$BATCH_FILE"
 cat "$WORK/kernel/kernel-metadata.json"
-$KAGGLE kernels push -p "$WORK/kernel" --accelerator NvidiaTeslaT4
+PUSH_OUT=$($KAGGLE kernels push -p "$WORK/kernel" --accelerator NvidiaTeslaT4 2>&1 || true)
+echo "$PUSH_OUT"
+case "$PUSH_OUT" in
+  *"successfully pushed"*) ;;
+  *) echo "ERROR: Kaggle did not accept the run (see the message above)"; exit 1 ;;
+esac
 
 # ---------------------------------------------------------------------------------------------
 step "3/5 Poll the Kaggle run (timeout 40 minutes)"
