@@ -8,13 +8,13 @@
       <strategy class="hudson.tasks.LogRotator"><daysToKeep>-1</daysToKeep><numToKeep>50</numToKeep><artifactDaysToKeep>-1</artifactDaysToKeep><artifactNumToKeep>-1</artifactNumToKeep></strategy>
     </jenkins.model.BuildDiscarderProperty>
     <com.coravy.hudson.plugins.github.GithubProjectProperty plugin="github">
-      <projectUrl>https://github.com/GITHUB_USER/pdc-a2-fa23-bcs-054/</projectUrl>
+      <projectUrl>https://github.com/ItsAbubakarDev/pdc-a2-fa23-bcs-054/</projectUrl>
     </com.coravy.hudson.plugins.github.GithubProjectProperty>
   </properties>
   <scm class="hudson.plugins.git.GitSCM" plugin="git">
     <configVersion>2</configVersion>
     <userRemoteConfigs>
-      <hudson.plugins.git.UserRemoteConfig><url>https://github.com/GITHUB_USER/pdc-a2-fa23-bcs-054.git</url></hudson.plugins.git.UserRemoteConfig>
+      <hudson.plugins.git.UserRemoteConfig><url>https://github.com/ItsAbubakarDev/pdc-a2-fa23-bcs-054.git</url></hudson.plugins.git.UserRemoteConfig>
     </userRemoteConfigs>
     <branches><hudson.plugins.git.BranchSpec><name>*/main</name></hudson.plugins.git.BranchSpec></branches>
     <doGenerateSubmoduleConfigurations>false</doGenerateSubmoduleConfigurations>
